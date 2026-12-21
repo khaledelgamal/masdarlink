@@ -395,9 +395,6 @@ details[open] summary::after{content:"−"}
 .opt{color:#7f93a6;font-weight:400;font-size:11.5px;margin-inline-start:4px}
 .field-err{display:block;margin-top:6px;font-size:12px;color:#ff9d9d}
 .field-err[hidden]{display:none}
-.mailto-line{margin-top:12px;text-align:center;font-size:12.5px;color:#8ea3b6}
-.mailto-line a{color:var(--accent);text-decoration:none;word-break:break-all}
-.mailto-line a:hover{text-decoration:underline}
 .field-hint{display:block;margin-top:6px;font-size:11.5px;line-height:1.8;color:#8ea3b6}
 .field input[type=file]{padding:9px 12px;font-size:13px;color:#c3d2e0;min-height:52px;line-height:1.6}
 .field input[type=file]::file-selector-button{margin-inline-end:10px;padding:8px 12px;border-radius:9px;border:1px solid var(--line-strong);background:rgba(255,255,255,.07);color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
@@ -604,7 +601,7 @@ details[open] summary::after{content:"−"}
       <div class="section-head">
         <span class="eyebrow">خطوات الشراء</span>
         <h2 class="title">الشراء في ٣ خطوات</h2>
-        <p class="lead">من غير تسجيل ولا حساب. تحوّل المبلغ، وبعدها تبعت الطلب وصورة الإيصال على واتساب.</p>
+        <p class="lead">من غير تسجيل ولا حساب. حوّل المبلغ، وبعدها ابعت الطلب وصورة الإيصال من الفورم.</p>
       </div>
       <div class="steps">
         <div class="step">
@@ -615,7 +612,7 @@ details[open] summary::after{content:"−"}
         <div class="step">
           <div class="step-num">٢</div>
           <h3>حوّل المبلغ</h3>
-          <p>إنستاباي، وبعد التحويل ابعت صورة الإيصال على واتساب عشان نطابقها.</p>
+          <p>إنستاباي، وبعد التحويل ارفع صورة الإيصال في الفورم عشان نطابقها.</p>
         </div>
         <div class="step">
           <div class="step-num">٣</div>
@@ -725,12 +722,12 @@ details[open] summary::after{content:"−"}
       <div class="section-head">
         <span class="eyebrow">الدفع</span>
         <h2 class="title">إزاي تدفع</h2>
-        <p class="lead">حوّل المبلغ على إنستاباي، وبعدها ابعت الإيصال على واتساب. الملفات بتتبعت بعد تأكيد التحويل.</p>
+        <p class="lead">حوّل المبلغ على إنستاباي، وبعدها ابعت الطلب من الفورم ومعاه صورة الإيصال. الملفات بتتبعت بعد تأكيد التحويل.</p>
       </div>
       <div class="pay">
         <div class="card order-card">
           <h3 class="pay-h">ابعت طلبك</h3>
-          <p class="form-note" style="margin-top:0;margin-bottom:18px">اكتب بياناتك تحت، وابعت الطلب على واتساب بضغطة واحدة — البيانات بتدخل في الرسالة تلقائي.</p>
+          <p class="form-note" style="margin-top:0;margin-bottom:18px">اكتب بياناتك تحت وارفع صورة الإيصال، واضغط «ابعت الطلب» — بيوصلنا على الإيميل على طول.</p>
           <form id="order-form" action="https://formsubmit.co/stay90909@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
             <input type="hidden" name="_subject" value="طلب جديد — مصدر لينك">
             <input type="hidden" name="_captcha" value="false">
@@ -763,17 +760,12 @@ details[open] summary::after{content:"−"}
                 <label for="of-receipt" class="file-btn">اختار صورة الإيصال</label>
                 <span class="file-name" id="file-name">مفيش ملف مختار</span>
               </div>
-              <span class="field-hint">ارفع صورة إيصال التحويل (صورة أو PDF) عشان نتأكد من التحويل أسرع. لو مش معاك دلوقتي، ابعت الطلب على واتساب وابعت الإيصال بعدها.</span>
+              <span class="field-hint">ارفع صورة إيصال التحويل (صورة أو PDF) عشان نتأكد من التحويل أسرع. لو مش معاك دلوقتي، ابعت الطلب وسيب الخانة فاضية، وهنكلمك على رقمك.</span>
             </div>
             <button type="submit" class="btn btn-primary btn-block" style="margin-top:6px">
               <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px"><path d="M4 20l1.2-4A8.4 8.4 0 1112 20.4c-1.4 0-2.7-.3-3.8-1L4 20z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
               ابعت الطلب
             </button>
-            <button type="button" id="wa-btn" class="btn btn-ghost btn-block" style="margin-top:10px">
-              <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px"><path d="M4 20l1.2-4A8.4 8.4 0 1112 20.4c-1.4 0-2.7-.3-3.8-1L4 20z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-              أو ابعت الطلب على واتساب
-            </button>
-            <p class="mailto-line">أو ابعت بياناتك على <a id="mail-link" href="mailto:stay90909@gmail.com">stay90909@gmail.com</a></p>
           </form>
         </div>
         <div class="card">
@@ -796,20 +788,6 @@ details[open] summary::after{content:"−"}
           <p class="form-note">اللينك بيفتح صفحة الدفع على إنستاباي. لو مش فاتح عندك، انسخ العنوان اللي فوق وحوّل من تطبيق بنكك.</p>
         </div>
 
-        <div class="card">
-          <h3 class="pay-h">اطلب على واتساب</h3>
-          <p style="color:var(--muted);font-size:14.5px">حوّل المبلغ، وبعدها ابعت الطلب على واتساب ومعاه صورة الإيصال. بنراجع الإيصال ونسلّم الملفين على نفس المحادثة.</p>
-          <a class="btn btn-primary btn-block" href="https://wa.me/201000925932?text=%D8%B7%D9%84%D8%A8%20%D9%85%D9%84%D9%81%D9%8A%D9%86%20%D8%A5%D9%83%D8%B3%D9%84%20%D9%85%D9%86%20مصدر لينك%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%3A%0A%D8%B1%D9%82%D9%85%20%D8%A3%D9%88%20%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%A7%D9%84%D9%85%D9%8F%D8%B1%D8%B3%D9%90%D9%84%3A%0A%D9%87%D8%A8%D8%B9%D8%AA%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A5%D9%8A%D8%B5%D8%A7%D9%84%20%D9%87%D9%86%D8%A7." target="_blank" rel="noopener" style="margin-top:18px">
-            <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px"><path d="M4 20l1.2-4A8.4 8.4 0 1112 20.4c-1.4 0-2.7-.3-3.8-1L4 20z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-            ابعت الطلب على واتساب
-          </a>
-          <ul class="order-steps">
-            <li><i>١</i><span>اكتب اسمك ورقم الواتساب والإيميل في الرسالة.</span></li>
-            <li><i>٢</i><span>حوّل 299 ج.م بإنستاباي.</span></li>
-            <li><i>٣</i><span>ابعت صورة الإيصال في نفس المحادثة.</span></li>
-          </ul>
-          <p class="form-note">واتساب مباشر: <a href="https://wa.me/201000925932" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">01000925932</a></p>
-        </div>
       </div>
 
       <div class="notice" style="margin-top:20px">
@@ -832,7 +810,7 @@ details[open] summary::after{content:"−"}
         </details>
         <details>
           <summary>الدفع إزاي بالظبط؟</summary>
-          <div class="faq-a">إنستاباي. بتحوّل المبلغ على العنوان المكتوب في قسم الدفع، وبعدها بتبعت صورة الإيصال وبياناتك على واتساب. مفيش دفع عند الاستلام لأن المنتج ملف رقمي.</div>
+          <div class="faq-a">إنستاباي. بتحوّل المبلغ على العنوان المكتوب في قسم الدفع، وبعدها بتبعت بياناتك وصورة الإيصال من الفورم. مفيش دفع عند الاستلام لأن المنتج ملف رقمي.</div>
         </details>
         <details>
           <summary>الملف بيفتح على إيه؟</summary>
@@ -966,7 +944,6 @@ details[open] summary::after{content:"−"}
 
 <script>
 (function(){
-  var WA='201000925932';
   var PRODUCT='دليل المصانع والشركات (28,219 صف)';
   var PRICE='299 جنيه';
   function dash(v){ return v ? v : '—'; }
@@ -984,11 +961,6 @@ details[open] summary::after{content:"−"}
             'المنتج: '+PRODUCT,
             'السعر: '+PRICE].join('\n');
   }
-  function sync(){
-    var link=document.getElementById('mail-link');
-    if(link) link.href='mailto:stay90909@gmail.com?subject='+encodeURIComponent('طلب جديد — مصدر لينك')+'&body='+encodeURIComponent(build());
-  }
-  ['of-name','of-phone','of-wa','of-mail'].forEach(function(id){var el=document.getElementById(id);if(el) el.addEventListener('input',sync);});
   var fileEl=document.getElementById('of-receipt'), fileName=document.getElementById('file-name');
   if(fileEl&&fileName) fileEl.addEventListener('change',function(){
     fileName.textContent = (fileEl.files && fileEl.files.length) ? fileEl.files[0].name : 'مفيش ملف مختار';
@@ -1009,18 +981,6 @@ details[open] summary::after{content:"−"}
     var btn=form.querySelector('button[type=submit]');
     if(btn){ btn.textContent='بنجهّز الطلب…'; btn.disabled=true; }
   });
-  var waBtn=document.getElementById('wa-btn');
-  if(waBtn) waBtn.addEventListener('click',function(){
-    if(!validate()){ return; }
-    sync(); saveLocal();
-    var link=document.createElement('a');
-    link.href='https://wa.me/'+WA+'?text='+encodeURIComponent(build());
-    link.target='_blank'; link.rel='noopener';
-    document.body.appendChild(link);
-    link.click();
-    setTimeout(function(){ link.remove(); window.location.href='thanks.html'; }, 800);
-  });
-  sync();
 })();
 </script>
 </body>
