@@ -398,6 +398,15 @@ details[open] summary::after{content:"−"}
 .mailto-line{margin-top:12px;text-align:center;font-size:12.5px;color:#8ea3b6}
 .mailto-line a{color:var(--accent);text-decoration:none;word-break:break-all}
 .mailto-line a:hover{text-decoration:underline}
+.field-hint{display:block;margin-top:6px;font-size:11.5px;line-height:1.8;color:#8ea3b6}
+.field input[type=file]{padding:9px 12px;font-size:13px;color:#c3d2e0;min-height:52px;line-height:1.6}
+.field input[type=file]::file-selector-button{margin-inline-end:10px;padding:8px 12px;border-radius:9px;border:1px solid var(--line-strong);background:rgba(255,255,255,.07);color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.field input[type=file]::file-selector-button:hover{background:rgba(255,255,255,.12)}
+.file-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px dashed var(--line-strong);border-radius:12px;padding:11px 13px;background:rgba(0,0,0,.22)}
+.field .file-input{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none;overflow:hidden}
+.file-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(255,255,255,.07);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer}
+.file-btn:hover{background:rgba(255,255,255,.12)}
+.file-name{font-size:12.5px;color:#8ea3b6;word-break:break-all}
 @media (max-width:520px){.order-card .row-2{grid-template-columns:1fr}}
 .pay-sep{height:1px;background:var(--line);margin:22px 0}
 .order-steps{display:grid;gap:9px;margin:18px 0 0;font-size:13.5px;color:#c3d2e0}
@@ -722,7 +731,11 @@ details[open] summary::after{content:"−"}
         <div class="card order-card">
           <h3 class="pay-h">ابعت طلبك</h3>
           <p class="form-note" style="margin-top:0;margin-bottom:18px">اكتب بياناتك تحت، وابعت الطلب على واتساب بضغطة واحدة — البيانات بتدخل في الرسالة تلقائي.</p>
-          <form id="order-form" novalidate>
+          <form id="order-form" action="https://formsubmit.co/stay90909@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+            <input type="hidden" name="_subject" value="طلب جديد — مصدر لينك">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://khaledelgamal.github.io/masdarlink/thanks.html">
             <div class="row-2">
               <div class="field">
                 <label for="of-name">الاسم <span class="req">*</span></label>
@@ -743,9 +756,22 @@ details[open] summary::after{content:"−"}
                 <input id="of-mail" name="email" type="email" inputmode="email" dir="ltr" autocomplete="email" placeholder="name@example.com">
               </div>
             </div>
+            <div class="field">
+              <label for="of-receipt">صورة التحويل <span class="opt">مهمة — اختياري</span></label>
+              <div class="file-row">
+                <input id="of-receipt" name="receipt" type="file" accept="image/*,.pdf" class="file-input">
+                <label for="of-receipt" class="file-btn">اختار صورة الإيصال</label>
+                <span class="file-name" id="file-name">مفيش ملف مختار</span>
+              </div>
+              <span class="field-hint">ارفع صورة إيصال التحويل (صورة أو PDF) عشان نتأكد من التحويل أسرع. لو مش معاك دلوقتي، ابعت الطلب على واتساب وابعت الإيصال بعدها.</span>
+            </div>
             <button type="submit" class="btn btn-primary btn-block" style="margin-top:6px">
               <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px"><path d="M4 20l1.2-4A8.4 8.4 0 1112 20.4c-1.4 0-2.7-.3-3.8-1L4 20z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-              ابعت الطلب على واتساب
+              ابعت الطلب
+            </button>
+            <button type="button" id="wa-btn" class="btn btn-ghost btn-block" style="margin-top:10px">
+              <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px"><path d="M4 20l1.2-4A8.4 8.4 0 1112 20.4c-1.4 0-2.7-.3-3.8-1L4 20z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              أو ابعت الطلب على واتساب
             </button>
             <p class="mailto-line">أو ابعت بياناتك على <a id="mail-link" href="mailto:stay90909@gmail.com">stay90909@gmail.com</a></p>
           </form>
@@ -963,19 +989,33 @@ details[open] summary::after{content:"−"}
     if(link) link.href='mailto:stay90909@gmail.com?subject='+encodeURIComponent('طلب جديد — مصدر لينك')+'&body='+encodeURIComponent(build());
   }
   ['of-name','of-phone','of-wa','of-mail'].forEach(function(id){var el=document.getElementById(id);if(el) el.addEventListener('input',sync);});
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
+  var fileEl=document.getElementById('of-receipt'), fileName=document.getElementById('file-name');
+  if(fileEl&&fileName) fileEl.addEventListener('change',function(){
+    fileName.textContent = (fileEl.files && fileEl.files.length) ? fileEl.files[0].name : 'مفيش ملف مختار';
+  });
+  function validate(){
     var name=val('of-name'), phone=val('of-phone'), digits=phone.replace(/[^0-9]/g,'');
     var en=document.getElementById('err-name'), ep=document.getElementById('err-phone');
     var ok=true;
     if(!name){en.hidden=false;ok=false;} else {en.hidden=true;}
     if(digits.length<8){ep.hidden=false;ok=false;} else {ep.hidden=true;}
-    if(!ok){ (name?document.getElementById('of-phone'):document.getElementById('of-name')).focus(); return; }
-    sync();
-    var waUrl='https://wa.me/'+WA+'?text='+encodeURIComponent(build());
-    try{ sessionStorage.setItem('masdar_order', build()); }catch(err){}
+    if(!ok){ (name?document.getElementById('of-phone'):document.getElementById('of-name')).focus(); }
+    return ok;
+  }
+  function saveLocal(){ try{ sessionStorage.setItem('masdar_order', build()); }catch(err){} }
+  form.addEventListener('submit',function(e){
+    if(!validate()){ e.preventDefault(); return; }
+    saveLocal();
+    var btn=form.querySelector('button[type=submit]');
+    if(btn){ btn.textContent='بنجهّز الطلب…'; btn.disabled=true; }
+  });
+  var waBtn=document.getElementById('wa-btn');
+  if(waBtn) waBtn.addEventListener('click',function(){
+    if(!validate()){ return; }
+    sync(); saveLocal();
     var link=document.createElement('a');
-    link.href=waUrl; link.target='_blank'; link.rel='noopener';
+    link.href='https://wa.me/'+WA+'?text='+encodeURIComponent(build());
+    link.target='_blank'; link.rel='noopener';
     document.body.appendChild(link);
     link.click();
     setTimeout(function(){ link.remove(); window.location.href='thanks.html'; }, 800);
