@@ -742,20 +742,20 @@ details[open] summary::after{content:"−"}
         <div class="card order-card">
           <h3 class="pay-h">ابعت طلبك</h3>
           <p class="form-note" style="margin-top:0;margin-bottom:18px">اكتب بياناتك تحت وارفع صورة الإيصال، واضغط «ابعت الطلب» — بيوصلنا على الإيميل على طول.</p>
-          <form id="order-form" action="https://formsubmit.co/stay90909@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
-            <input type="hidden" name="_subject" value="طلب جديد — مصدر لينك">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_next" value="https://khaledelgamal.github.io/masdarlink/thanks.html">
+          <form id="order-form" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data" novalidate>
+            <input type="hidden" name="access_key" value="d203760b-2a46-4f2d-ac1f-625e2bcb4712">
+            <input type="hidden" name="subject" value="طلب جديد — مصدر لينك">
+            <input type="hidden" name="from_name" value="مصدر لينك">
+            <input type="hidden" name="redirect" value="https://khaledelgamal.github.io/masdarlink/thanks.html">
             <div class="row-2">
               <div class="field">
                 <label for="of-name">الاسم <span class="req">*</span></label>
-                <input id="of-name" name="name" type="text" autocomplete="name" placeholder="اسمك">
+                <input id="of-name" name="الاسم" type="text" autocomplete="name" placeholder="اسمك">
                 <span class="field-err" id="err-name" hidden>اكتب اسمك أول حاجة.</span>
               </div>
               <div class="field">
                 <label for="of-phone">رقم الموبايل <span class="req">*</span></label>
-                <input id="of-phone" name="phone" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx">
+                <input id="of-phone" name="رقم الموبايل" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx">
                 <span class="field-err" id="err-phone" hidden>اكتب رقم موبايل صح (11 رقم).</span>
               </div>
               <div class="field">
@@ -766,17 +766,17 @@ details[open] summary::after{content:"−"}
               </div>
               <div class="field">
                 <label for="of-wa">رقم الواتساب <span class="opt">اختياري</span></label>
-                <input id="of-wa" name="whatsapp" type="tel" inputmode="numeric" dir="ltr" placeholder="01xxxxxxxxx">
+                <input id="of-wa" name="رقم الواتساب" type="tel" inputmode="numeric" dir="ltr" placeholder="01xxxxxxxxx">
               </div>
               <div class="field">
                 <label for="of-mail">الإيميل <span class="opt">اختياري</span></label>
-                <input id="of-mail" name="email" type="email" inputmode="email" dir="ltr" autocomplete="email" placeholder="name@example.com">
+                <input id="of-mail" name="الإيميل" type="email" inputmode="email" dir="ltr" autocomplete="email" placeholder="name@example.com">
               </div>
             </div>
             <div class="field">
               <label for="of-receipt">صورة التحويل <span class="opt">اختياري — بيسرّع التأكيد</span></label>
               <div class="file-row">
-                <input id="of-receipt" name="receipt" type="file" accept="image/*,.pdf" class="file-input">
+                <input id="of-receipt" name="صورة التحويل" type="file" accept="image/*,.pdf" class="file-input">
                 <label for="of-receipt" class="file-btn">اختار صورة الإيصال</label>
                 <span class="file-name" id="file-name">مفيش ملف مختار</span>
               </div>
