@@ -276,6 +276,8 @@ section[id]{scroll-margin-top:88px}
 .notice svg{width:19px;height:19px;color:var(--accent);flex:none;margin-top:3px}
 .notice b{color:#fff;font-weight:700}
 .form-note{font-size:12.5px;color:#7f93a6;margin-top:12px}
+.form-error{margin-top:10px;font-size:12.5px;line-height:1.9;color:#ff9a9a;text-align:center}
+.form-error a{color:#ffc2c2;text-decoration:none}
 .copy-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.2)}
 .copy-row span{display:block;font-size:12px;color:var(--muted)}
 .copy-row b{font-size:13.5px;font-weight:700;word-break:break-all}
@@ -736,47 +738,43 @@ details[open] summary::after{content:"−"}
       <div class="section-head">
         <span class="eyebrow">الدفع</span>
         <h2 class="title">إزاي تدفع</h2>
-        <p class="lead">ابعت الطلب من الفورم الأول، وبعدها حوّل المبلغ على إنستاباي، وابعت صورة الإيصال على واتساب. الملفات بتتبعت بعد تأكيد التحويل.</p>
+        <p class="lead">اكتب بياناتك وارفع صورة التحويل في الفورم ← حوّل المبلغ على إنستاباي ← ابعت الطلب. الملفات بتتبعت بعد تأكيد التحويل.</p>
       </div>
       <div class="pay">
         <div class="card order-card">
           <h3 class="pay-h">ابعت طلبك</h3>
           <p class="form-note" style="margin-top:0;margin-bottom:18px">اكتب بياناتك تحت وارفع صورة الإيصال، واضغط «ابعت الطلب» — بيوصلنا على الإيميل على طول.</p>
-          <form id="order-form" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data" novalidate>
-            <input type="hidden" name="access_key" value="d203760b-2a46-4f2d-ac1f-625e2bcb4712">
-            <input type="hidden" name="subject" value="طلب جديد — مصدر لينك">
-            <input type="hidden" name="from_name" value="مصدر لينك">
-            <input type="hidden" name="redirect" value="https://khaledelgamal.github.io/masdarlink/thanks.html">
+          <form id="order-form" action="https://forminit.com/f/ugvo7zm1z2r" method="POST" enctype="multipart/form-data" novalidate>
             <div class="row-2">
               <div class="field">
                 <label for="of-name">الاسم <span class="req">*</span></label>
-                <input id="of-name" name="الاسم" type="text" autocomplete="name" placeholder="اسمك">
+                <input id="of-name" name="fi-text-name" type="text" autocomplete="name" placeholder="اسمك">
                 <span class="field-err" id="err-name" hidden>اكتب اسمك أول حاجة.</span>
               </div>
               <div class="field">
                 <label for="of-phone">رقم الموبايل <span class="req">*</span></label>
-                <input id="of-phone" name="رقم الموبايل" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx">
+                <input id="of-phone" name="fi-text-phone" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx">
                 <span class="field-err" id="err-phone" hidden>اكتب رقم موبايل صح (11 رقم).</span>
               </div>
               <div class="field">
                 <label for="of-payer">رقم الموبايل اللي حوّلت منه <span class="req">*</span></label>
-                <input id="of-payer" name="رقم الموبايل اللي حوّلت منه" type="tel" inputmode="numeric" dir="ltr" placeholder="01xxxxxxxxx">
+                <input id="of-payer" name="fi-text-payer_phone" type="tel" inputmode="numeric" dir="ltr" placeholder="01xxxxxxxxx">
                 <span class="field-err" id="err-payer" hidden>اكتب رقم الموبايل اللي حوّلت منه (11 رقم).</span>
                 <span class="field-hint">نفس الرقم اللي في إنستاباي اللي بعت منه التحويل.</span>
               </div>
               <div class="field">
                 <label for="of-wa">رقم الواتساب <span class="opt">اختياري</span></label>
-                <input id="of-wa" name="رقم الواتساب" type="tel" inputmode="numeric" dir="ltr" placeholder="01xxxxxxxxx">
+                <input id="of-wa" name="fi-text-whatsapp" type="tel" inputmode="numeric" dir="ltr" placeholder="01xxxxxxxxx">
               </div>
               <div class="field">
                 <label for="of-mail">الإيميل <span class="opt">اختياري</span></label>
-                <input id="of-mail" name="الإيميل" type="email" inputmode="email" dir="ltr" autocomplete="email" placeholder="name@example.com">
+                <input id="of-mail" name="fi-email-email" type="email" inputmode="email" dir="ltr" autocomplete="email" placeholder="name@example.com">
               </div>
             </div>
             <div class="field">
               <label for="of-receipt">صورة التحويل <span class="opt">اختياري — بيسرّع التأكيد</span></label>
               <div class="file-row">
-                <input id="of-receipt" name="صورة التحويل" type="file" accept="image/*,.pdf" class="file-input">
+                <input id="of-receipt" name="fi-file-receipt" type="file" accept="image/*,.pdf" class="file-input">
                 <label for="of-receipt" class="file-btn">اختار صورة الإيصال</label>
                 <span class="file-name" id="file-name">مفيش ملف مختار</span>
               </div>
@@ -786,6 +784,7 @@ details[open] summary::after{content:"−"}
               <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px"><path d="M4 20l1.2-4A8.4 8.4 0 1112 20.4c-1.4 0-2.7-.3-3.8-1L4 20z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
               ابعت الطلب
             </button>
+            <p class="form-error" id="form-error" hidden>الطلب مأخدش. جرّب تاني، ولو المشكلة كملت كلمنا على واتساب <a href="https://wa.me/201000925932" target="_blank" rel="noopener">01000925932</a>.</p>
           </form>
         </div>
         <div class="card">
@@ -1009,11 +1008,30 @@ details[open] summary::after{content:"−"}
     return ok;
   }
   function saveLocal(){ try{ sessionStorage.setItem('masdar_order', build()); }catch(err){} }
+  var ENDPOINT='https://forminit.com/f/ugvo7zm1z2r';
+  var sending=false;
   form.addEventListener('submit',function(e){
-    if(!validate()){ e.preventDefault(); return; }
+    e.preventDefault();
+    if(sending) return;
+    if(!validate()) return;
     saveLocal();
     var btn=form.querySelector('button[type=submit]');
-    if(btn){ btn.textContent='بنجهّز الطلب…'; btn.disabled=true; }
+    var errEl=document.getElementById('form-error');
+    var label=btn?btn.innerHTML:'';
+    sending=true;
+    if(errEl) errEl.hidden=true;
+    if(btn){ btn.disabled=true; btn.textContent='بيتبعت…'; }
+    fetch(ENDPOINT,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+      .then(function(r){ return r.text().then(function(t){ try{ return JSON.parse(t); }catch(_){ return {ok:r.ok}; } }); })
+      .then(function(d){
+        if(d && (d.success===true || d.redirectUrl || d.ok===true)){ window.location.href='thanks.html'; return; }
+        throw new Error('rejected');
+      })
+      .catch(function(){
+        sending=false;
+        if(btn){ btn.disabled=false; btn.innerHTML=label; }
+        if(errEl) errEl.hidden=false;
+      });
   });
 })();
 </script>
