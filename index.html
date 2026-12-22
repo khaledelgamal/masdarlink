@@ -745,6 +745,12 @@ details[open] summary::after{content:"−"}
                 <span class="field-err" id="err-phone" hidden>اكتب رقم موبايل صح (11 رقم).</span>
               </div>
               <div class="field">
+                <label for="of-payer">رقم الموبايل اللي حوّلت منه <span class="req">*</span></label>
+                <input id="of-payer" name="رقم الموبايل اللي حوّلت منه" type="tel" inputmode="numeric" dir="ltr" placeholder="01xxxxxxxxx">
+                <span class="field-err" id="err-payer" hidden>اكتب رقم الموبايل اللي حوّلت منه (11 رقم).</span>
+                <span class="field-hint">نفس الرقم اللي في إنستاباي اللي بعت منه التحويل.</span>
+              </div>
+              <div class="field">
                 <label for="of-wa">رقم الواتساب <span class="opt">اختياري</span></label>
                 <input id="of-wa" name="whatsapp" type="tel" inputmode="numeric" dir="ltr" placeholder="01xxxxxxxxx">
               </div>
@@ -955,6 +961,7 @@ details[open] summary::after{content:"−"}
             '',
             'الاسم: '+dash(val('of-name')),
             'الموبايل: '+dash(val('of-phone')),
+            'الرقم اللي حوّلت منه: '+dash(val('of-payer')),
             'واتساب: '+dash(val('of-wa')),
             'الإيميل: '+dash(val('of-mail')),
             '',
@@ -966,12 +973,17 @@ details[open] summary::after{content:"−"}
     fileName.textContent = (fileEl.files && fileEl.files.length) ? fileEl.files[0].name : 'مفيش ملف مختار';
   });
   function validate(){
-    var name=val('of-name'), phone=val('of-phone'), digits=phone.replace(/[^0-9]/g,'');
-    var en=document.getElementById('err-name'), ep=document.getElementById('err-phone');
+    var name=val('of-name'), phone=val('of-phone'), payer=val('of-payer');
+    var dPhone=phone.replace(/[^0-9]/g,''), dPayer=payer.replace(/[^0-9]/g,'');
+    var en=document.getElementById('err-name'), ep=document.getElementById('err-phone'), epa=document.getElementById('err-payer');
     var ok=true;
     if(!name){en.hidden=false;ok=false;} else {en.hidden=true;}
-    if(digits.length<8){ep.hidden=false;ok=false;} else {ep.hidden=true;}
-    if(!ok){ (name?document.getElementById('of-phone'):document.getElementById('of-name')).focus(); }
+    if(dPhone.length<11){ep.hidden=false;ok=false;} else {ep.hidden=true;}
+    if(dPayer.length<11){epa.hidden=false;ok=false;} else {epa.hidden=true;}
+    if(!ok){
+      var first = !name ? 'of-name' : (dPhone.length<11 ? 'of-phone' : 'of-payer');
+      var el=document.getElementById(first); if(el) el.focus();
+    }
     return ok;
   }
   function saveLocal(){ try{ sessionStorage.setItem('masdar_order', build()); }catch(err){} }
