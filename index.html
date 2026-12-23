@@ -617,7 +617,7 @@ details[open] summary::after{content:"−"}
       <div class="section-head">
         <span class="eyebrow">خطوات الشراء</span>
         <h2 class="title">الشراء في ٣ خطوات</h2>
-        <p class="lead">من غير تسجيل ولا حساب. حوّل المبلغ، وبعدها ابعت الطلب وصورة الإيصال من الفورم.</p>
+        <p class="lead">من غير تسجيل ولا حساب. اكتب بياناتك، حوّل المبلغ، وبعدها ابعت الطلب على واتساب مع صورة الإيصال.</p>
       </div>
       <div class="steps">
         <div class="step">
@@ -628,7 +628,7 @@ details[open] summary::after{content:"−"}
         <div class="step">
           <div class="step-num">٢</div>
           <h3>حوّل المبلغ</h3>
-          <p>إنستاباي، وبعد التحويل ارفع صورة الإيصال في الفورم عشان نطابقها.</p>
+          <p>إنستاباي، وبعد التحويل ابعت صورة الإيصال على واتساب في نفس المحادثة عشان نطابقها.</p>
         </div>
         <div class="step">
           <div class="step-num">٣</div>
@@ -738,13 +738,13 @@ details[open] summary::after{content:"−"}
       <div class="section-head">
         <span class="eyebrow">الدفع</span>
         <h2 class="title">إزاي تدفع</h2>
-        <p class="lead">اكتب بياناتك وارفع صورة التحويل في الفورم ← حوّل المبلغ على إنستاباي ← ابعت الطلب. الملفات بتتبعت بعد تأكيد التحويل.</p>
+        <p class="lead">اكتب بياناتك ← حوّل المبلغ على إنستاباي ← ابعت الطلب على واتساب. الملفات بتتبعت بعد تأكيد التحويل.</p>
       </div>
       <div class="pay">
         <div class="card order-card">
           <h3 class="pay-h">ابعت طلبك</h3>
-          <p class="form-note" style="margin-top:0;margin-bottom:18px">اكتب بياناتك تحت وارفع صورة الإيصال، واضغط «ابعت الطلب» — بيوصلنا على الإيميل على طول.</p>
-          <form id="order-form" action="https://forminit.com/f/ugvo7zm1z2r" method="POST" enctype="multipart/form-data" novalidate>
+          <p class="form-note" style="margin-top:0;margin-bottom:18px">اكتب بياناتك تحت واضغط «ابعت الطلب على واتساب» — هتفتحلك محادثة واتساب فيها بياناتك جاهزة. ابعت الرسالة، وبعدها ابعت صورة الإيصال في نفس المحادثة.</p>
+          <form id="order-form" novalidate>
             <div class="row-2">
               <div class="field">
                 <label for="of-name">الاسم <span class="req">*</span></label>
@@ -772,20 +772,24 @@ details[open] summary::after{content:"−"}
               </div>
             </div>
             <div class="field">
-              <label for="of-receipt">صورة التحويل <span class="opt">اختياري — بيسرّع التأكيد</span></label>
-              <div class="file-row">
-                <input id="of-receipt" name="fi-file-receipt" type="file" accept="image/*,.pdf" class="file-input">
-                <label for="of-receipt" class="file-btn">اختار صورة الإيصال</label>
-                <span class="file-name" id="file-name">مفيش ملف مختار</span>
-              </div>
-              <span class="field-hint">ارفع صورة إيصال التحويل (صورة أو PDF) عشان نتأكد من التحويل أسرع. لو مش معاك دلوقتي، ابعت الطلب وسيب الخانة فاضية، وهنكلمك على رقمك.</span>
+              <label>صورة التحويل <span class="opt">بتتبعت على واتساب</span></label>
+              <span class="field-hint">مفيش رفع ملفات على الموقع. بعد ما تبعت الرسالة على واتساب، ابعت صورة إيصال التحويل (صورة أو PDF) في نفس المحادثة عشان نتأكد أسرع. لو مش معاك دلوقتي، ابعت الرسالة على طول، وهنكلمك على رقمك.</span>
             </div>
             <button type="submit" class="btn btn-primary btn-block" style="margin-top:6px">
               <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px"><path d="M4 20l1.2-4A8.4 8.4 0 1112 20.4c-1.4 0-2.7-.3-3.8-1L4 20z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-              ابعت الطلب
+              ابعت الطلب على واتساب
             </button>
-            <p class="form-error" id="form-error" hidden>الطلب مأخدش. جرّب تاني، ولو المشكلة كملت كلمنا على واتساب <a href="https://wa.me/201000925932" target="_blank" rel="noopener">01000925932</a>.</p>
+            <p class="form-error" id="form-error" hidden>واتساب مفتحش لوحده. اضغط الزرار اللي تحت، ولو لسه مش فاتح كلمنا على <a href="https://wa.me/201000925932" target="_blank" rel="noopener">01000925932</a>.</p>
           </form>
+          <div id="order-sent" hidden>
+            <p class="form-note" style="margin:0 0 12px"><b>بياناتك جاهزة في رسالة واتساب.</b> ابعت الرسالة عشان نستلم طلبك.</p>
+            <a class="btn btn-primary btn-block" id="wa-link" href="https://wa.me/201000925932" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px"><path d="M4 20l1.2-4A8.4 8.4 0 1112 20.4c-1.4 0-2.7-.3-3.8-1L4 20z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              افتح واتساب وابعت الطلب
+            </a>
+            <p class="form-note" style="margin:12px 0 0">بعد ما تبعت الرسالة، ابعت صورة الإيصال في نفس المحادثة. لو حصل أي مشكلة كلمنا على <a href="https://wa.me/201000925932" target="_blank" rel="noopener">01000925932</a>.</p>
+            <button type="button" class="btn btn-ghost btn-block" id="order-edit" style="margin-top:10px">تعديل البيانات</button>
+          </div>
         </div>
         <div class="card">
           <div class="pay-head">
@@ -829,7 +833,7 @@ details[open] summary::after{content:"−"}
         </details>
         <details>
           <summary>الدفع إزاي بالظبط؟</summary>
-          <div class="faq-a">إنستاباي. بتحوّل المبلغ على العنوان المكتوب في قسم الدفع، وبعدها بتبعت بياناتك وصورة الإيصال من الفورم. مفيش دفع عند الاستلام لأن المنتج ملف رقمي.</div>
+          <div class="faq-a">إنستاباي. بتحوّل المبلغ على العنوان المكتوب في قسم الدفع، وبعدها بتبعت بياناتك وصورة الإيصال على واتساب. مفيش دفع عند الاستلام لأن المنتج ملف رقمي.</div>
         </details>
         <details>
           <summary>الملف بيفتح على إيه؟</summary>
@@ -888,8 +892,8 @@ details[open] summary::after{content:"−"}
         <summary>سياسة الخصوصية</summary>
         <div class="faq-a">
           <p>بنجمع الاسم ورقم الموبايل ورقم الموبايل اللي حوّلت منه والواتساب والإيميل وصورة الإيصال، لغرض واحد: تأكيد التحويل وتسليم الملفين.</p>
-          <p>البيانات بتروح على خدمة استقبال الطلبات (Forminit) وبتوصلنا على إيميلنا. مش بنبيعها ولا بنشاركها مع أي حد تاني.</p>
-          <p>صورة التحويل بتتحفظ عند مزود الخدمة (Forminit) للمراجعة بس، وبتتشال بعد <b>30 يوم</b> من استلام الطلب.</p>
+          <p>البيانات بتوصلنا على واتساب في رسالة الطلب، ومش بنبيعها ولا بنشاركها مع أي حد تاني.</p>
+          <p>صورة التحويل بتوصلنا على واتساب وبنحتفظ بيها للمراجعة بس. لو طلبت منا نمحوها، بنمحوها من عندنا خلال <b>30 يوم</b>.</p>
           <p>لو عايز نحذف بياناتك بعد التسليم، كلمنا على واتساب: <a href="https://wa.me/201000925932" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">01000925932</a></p>
         </div>
       </details>
@@ -984,10 +988,6 @@ details[open] summary::after{content:"−"}
             'المنتج: '+PRODUCT,
             'السعر: '+PRICE].join('\n');
   }
-  var fileEl=document.getElementById('of-receipt'), fileName=document.getElementById('file-name');
-  if(fileEl&&fileName) fileEl.addEventListener('change',function(){
-    fileName.textContent = (fileEl.files && fileEl.files.length) ? fileEl.files[0].name : 'مفيش ملف مختار';
-  });
   function egPhone(v){ return /^01[0125][0-9]{8}$/.test(v); }
   ['of-name','of-phone','of-payer'].forEach(function(id){
     var el=document.getElementById(id); if(!el) return;
@@ -1009,30 +1009,32 @@ details[open] summary::after{content:"−"}
     return ok;
   }
   function saveLocal(){ try{ sessionStorage.setItem('masdar_order', build()); }catch(err){} }
-  var ENDPOINT='https://forminit.com/f/ugvo7zm1z2r';
-  var sending=false;
+  var WA_NUMBER='201000925932';
+  function waURL(){ return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(build()); }
+  var sentPanel=document.getElementById('order-sent');
+  var waLink=document.getElementById('wa-link');
+  var editBtn=document.getElementById('order-edit');
+  if(editBtn) editBtn.addEventListener('click',function(){
+    if(sentPanel) sentPanel.hidden=true;
+    form.hidden=false;
+    var n=document.getElementById('of-name'); if(n) n.focus();
+  });
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    if(sending) return;
     if(!validate()) return;
     saveLocal();
-    var btn=form.querySelector('button[type=submit]');
+    var url=waURL();
     var errEl=document.getElementById('form-error');
-    var label=btn?btn.innerHTML:'';
-    sending=true;
     if(errEl) errEl.hidden=true;
-    if(btn){ btn.disabled=true; btn.textContent='بيتبعت…'; }
-    fetch(ENDPOINT,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
-      .then(function(r){ return r.text().then(function(t){ try{ return JSON.parse(t); }catch(_){ return {ok:r.ok}; } }); })
-      .then(function(d){
-        if(d && (d.success===true || d.redirectUrl || d.ok===true)){ window.location.href='thanks.html'; return; }
-        throw new Error('rejected');
-      })
-      .catch(function(){
-        sending=false;
-        if(btn){ btn.disabled=false; btn.innerHTML=label; }
-        if(errEl) errEl.hidden=false;
-      });
+    if(waLink) waLink.href=url;
+    var win=null;
+    try{ win=window.open(url,'_blank'); }catch(_){ win=null; }
+    if(win){ form.hidden=true; }
+    else if(errEl){ errEl.hidden=false; }
+    if(sentPanel){
+      sentPanel.hidden=false;
+      if(sentPanel.scrollIntoView) sentPanel.scrollIntoView({block:'center'});
+    }
   });
 })();
 </script>
