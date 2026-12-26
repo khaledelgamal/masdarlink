@@ -417,14 +417,17 @@ body.bar-on .wa-float{bottom:84px}
 .upload-thumb{width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid var(--line-2)}
 .upload-clear{min-height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--line-2);background:transparent;color:var(--muted);font-size:12px;cursor:pointer}
 .upload-clear:hover{color:var(--ink)}
-.totals{margin:22px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 0}
-.totals div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:10px 2px}
+.order-line{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:22px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.ol-name b{display:block;font-size:14px;font-weight:700}
+.ol-name span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.ol-price{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ol-price small{font-size:12.5px;font-weight:600}
+.totals{margin:22px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 0}.totals div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:10px 2px}
 .totals dt{font-size:13px;color:var(--muted)}
 .totals dd{margin:0;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 .totals div:last-child dt{color:var(--ink-2);font-weight:700}
 .totals div:last-child dd{font-size:17.5px;font-weight:800}
-#order-sent{padding-top:6px}
-#sent-thumb{display:block;width:100%;max-width:210px;margin:0 auto 12px;border-radius:12px;border:1px solid var(--line-2)}
+#order-sent{padding-top:6px}#sent-thumb{display:block;width:100%;max-width:210px;margin:0 auto 12px;border-radius:12px;border:1px solid var(--line-2)}
 @media(max-width:640px){
   .order-shell{padding:18px;border-radius:16px}
   .method{padding:14px}
@@ -1361,6 +1364,14 @@ body.bar-on .wa-float{bottom:84px}
             <p class="form-note">الصورة مش بتترفع على سيرفر الموقع. بتختارها هنا عشان تجهزها، وبعد ما الرسالة تفتح على واتساب بتبعتها في نفس المحادثة بضغطة.</p>
           </div>
 
+          <div class="order-line">
+            <div class="ol-name">
+              <b>دليل المصانع والشركات</b>
+              <span>ملفين XLSX — 28,219 صف</span>
+            </div>
+            <b class="ol-price">299 <small>ج.م</small></b>
+          </div>
+
           <dl class="totals">
             <div><dt>إجمالي المنتجات</dt><dd>299 ج.م</dd></div>
             <div><dt>الإجمالي</dt><dd>299 ج.م</dd></div>
@@ -1726,6 +1737,8 @@ body.bar-on .wa-float{bottom:84px}
 
   if (editBtn) editBtn.addEventListener('click', function(){
     if (sentPanel) sentPanel.hidden = true;
+    var introEl = document.querySelector('.order-intro');
+    if (introEl) introEl.hidden = false;
     form.hidden = false;
     var n = document.getElementById('of-name'); if (n) n.focus();
   });
@@ -1746,7 +1759,11 @@ body.bar-on .wa-float{bottom:84px}
     if (waLinkEl) waLinkEl.href = url;
     var win = null;
     try { win = window.open(url, '_blank'); } catch (_) { win = null; }
-    if (win) { form.hidden = true; }
+    if (win) {
+      form.hidden = true;
+      var introEl = document.querySelector('.order-intro');
+      if (introEl) introEl.hidden = true;
+    }
     else if (errEl) { errEl.hidden = false; }
 
     if (sentReceipt && sentThumb) {
